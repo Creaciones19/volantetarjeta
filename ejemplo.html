@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SuperVolante — Ejemplo listo (con video, galería, formulario y pagos)</title>
+
+  <style>
+    :root{
+      --bg0:#061a33;
+      --bg1:#0b2344;
+      --card:rgba(19,43,71,.92);
+      --card2:rgba(12,26,51,.85);
+      --stroke:rgba(255,255,255,.10);
+      --stroke2:rgba(255,255,255,.14);
+      --text:#ffffff;
+      --muted:#b8c6dd;
+      --muted2:#93a8c7;
+
+      --accent:#e91e63;
+      --accent2:#ff3d86;
+      --wa:#25d366;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(233,30,99,.20), transparent 60%),
+        radial-gradient(1000px 700px at 90% 30%, rgba(0,184,255,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+    }
+
+    a{ color:inherit; }
+
+    .wrap{
+      width:min(1120px, 92%);
+      margin: 0 auto;
+      padding: 26px 0 90px;
+    }
+
+    /* ===== Top Header ===== */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(6,26,51,.88), rgba(6,26,51,.45));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .topbar-inner{
+      width:min(1120px, 92%);
+      margin: 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 240px;
+    }
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.40), transparent 55%),
+        linear-gradient(135deg, rgba(233,30,99,.95), rgba(0,184,255,.60));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .brand h1{
+      font-size: 18px;
+      margin:0;
+      letter-spacing: .2px;
+    }
+    .brand p{
+      margin:0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      text-decoration:none;
+      font-size: 13px;
+      line-height: 1;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+    }
+
+    /* ===== Sections / Cards ===== */
+    .section{
+      margin-top: 22px;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(19,43,71,.95), rgba(12,26,51,.90));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    .section::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(900px 480px at 10% 0%, rgba(233,30,99,.16), transparent 55%),
+        radial-gradient(700px 420px at 90% 20%, rgba(0,184,255,.12), transparent 50%);
+      pointer-events:none;
+    }
+    .section > *{ position:relative; }
+
+    .title{
+      margin:0 0 6px;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.15fr .95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .mediaBox{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      min-height: 280px;
+      display:flex;
+    }
+    .mediaBox iframe,
+    .mediaBox video{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+
+    .heroCard{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      min-height: 280px;
+    }
+
+    .heroCard h2{
+      margin:0;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    .heroCard p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .ctaRow{
+      margin-top: 8px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn--primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 14px 34px rgba(233,30,99,.22);
+    }
+    .btn--wa{
+      background: linear-gradient(135deg, #1ccf63, #2be676);
+      border-color: rgba(255,255,255,.18);
+      color:#062013;
+      font-weight: 900;
+    }
+    .btn--ghost{
+      background: rgba(255,255,255,.06);
+    }
+
+    .miniNote{
+      display:flex;
+      flex-wrap: wrap;
+      gap:10px;
+      margin-top: 2px;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+
+    /* ===== Gallery (carousel + open in modal) ===== */
+    .galleryHeader{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .galleryControls{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .carousel{
+      position: relative;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .track{
+      display:flex;
+      gap: 14px;
+      padding: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .track::-webkit-scrollbar{ height: 10px; }
+    .track::-webkit-scrollbar-thumb{
+      background: rgba(255,255,255,.14);
+      border-radius: 999px;
+    }
+    .track::-webkit-scrollbar-track{
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+    }
+
+    .shot{
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+      width: 240px;
+      height: 340px;
+      border-radius: 16px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .shot img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.02);
+      transition: transform .18s ease;
+    }
+    .shot:hover img{ transform: scale(1.06); }
+
+    .shot .tag{
+      position:absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(6,26,51,.72);
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff;
+      backdrop-filter: blur(8px);
+    }
+
+    .arrow{
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      user-select:none;
+      font-weight: 900;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .arrow:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+
+    /* ===== How it works (video + steps) ===== */
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .steps{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 16px 16px 10px;
+    }
+    .steps ol{
+      margin:0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14.5px;
+    }
+    .steps li{
+      margin: 8px 0;
+    }
+
+    /* ===== Services grid ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .svc{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 14px 14px 12px;
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+      background: linear-gradient(135deg, rgba(233,30,99,1), rgba(0,184,255,.8));
+      box-shadow: 0 10px 26px rgba(233,30,99,.18);
+    }
+    .svc h4{
+      margin:0;
+      font-size: 15.5px;
+      letter-spacing: .2px;
+    }
+    .svc p{
+      margin:4px 0 0;
+      color: var(--muted);
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+
+    /* ===== Accordion (Nosotros/Visión) ===== */
+    .acc{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .accItem + .accItem{ border-top:1px solid rgba(255,255,255,.08); }
+    .accBtn{
+      width:100%;
+      padding: 16px 16px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+    .accBtn span{
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing:.3px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .accPanel{
+      display:none;
+      padding: 0 16px 16px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14.5px;
+    }
+    .accItem.open .accPanel{ display:block; }
+
+    /* ===== Form ===== */
+    .formGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    label{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    input, textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color:#fff;
+      outline:none;
+      font-size: 14.5px;
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+    .formActions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .help{
+      margin-top: 10px;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* ===== Payments ===== */
+    .payRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .priceBox{
+      margin-top: 12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .priceBox b{ color:#fff; }
+
+    /* ===== Footer / QR ===== */
+    .footer{
+      display:grid;
+      grid-template-columns: 190px 1fr;
+      gap: 18px;
+      align-items:center;
+    }
+    .qr{
+      width: 180px;
+      height: 180px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .qr img{ width: 100%; height: 100%; object-fit: cover; display:block; }
+    .social{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* ===== Floating WhatsApp ===== */
+    .floatWA{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-weight: 1000;
+      background: linear-gradient(135deg, #1fce63, #2be676);
+      color:#062013;
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 50px rgba(0,0,0,.40);
+    }
+    .floatWA small{
+      display:block;
+      font-weight: 800;
+      opacity:.85;
+      font-size: 12px;
+    }
+
+    /* ===== Modal (lightbox) ===== */
+    .modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 120;
+      padding: 18px;
+    }
+    .modal.open{ display:flex; }
+    .modalCard{
+      width: min(980px, 96%);
+      background: rgba(6,26,51,.96);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      overflow:hidden;
+      box-shadow: 0 25px 90px rgba(0,0,0,.55);
+    }
+    .modalTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .modalTop b{ font-size: 14px; }
+    .close{
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      cursor:pointer;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .modalImg{
+      width:100%;
+      max-height: 78vh;
+      display:block;
+      object-fit: contain;
+      background: rgba(0,0,0,.25);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .twoCol{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .footer{ grid-template-columns: 1fr; }
+      .qr{ width: 160px; height: 160px; }
+      .topbar-inner{ align-items:flex-start; }
+      .brand{ min-width: unset; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky topbar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>SuperVolante</h1>
+          <p>Volante digital que vende: video + galería + botones + formulario + pagos</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación">
+        <a class="chip" href="#inicio">Inicio</a>
+        <a class="chip" href="#galeria">Imágenes</a>
+        <a class="chip" href="#como">Cómo funciona</a>
+        <a class="chip" href="#servicios">Otros servicios</a>
+        <a class="chip" href="#nosotros">Nosotros</a>
+        <a class="chip" href="#formulario">Formulario</a>
+        <a class="chip" href="#pagos">Pagos</a>
+        <a class="chip" href="#qr">QR</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="section" id="inicio">
+      <h2 class="title">Convierte cualquier volante “muerto” en una experiencia digital que sí convierte</h2>
+      <p class="subtitle">Un solo enlace para todo: video, carrusel de volantes, botones, WhatsApp, formulario, pagos y redes.</p>
+
+      <div class="hero">
+        <div class="mediaBox" aria-label="Video principal">
+          <!-- Video ejemplo (cámbialo luego si quieres, pero aquí YA está puesto y se ve bien) -->
+          <iframe
+            src="https://www.youtube.com/embed/ysz5S6PUM-U"
+            title="Video principal"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="heroCard">
+          <h2>¿Listo para que te contacten y te compren más rápido?</h2>
+          <p>
+            Esto no es “una página bonita”. Es un <b>volante digital</b> pensado para cerrar:
+            <b>WhatsApp</b> al toque, <b>formulario</b> simple (sin perder clientes),
+            <b>galería</b> con ejemplos que se deslizan y se abren en grande,
+            y <b>pagos</b> para cobrar sin vueltas.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn btn--wa" target="_blank" rel="noopener"
+               href="https://wa.me/5213343340062?text=%F0%9F%91%8B%20Hola%2C%20quiero%20un%20SuperVolante.%20Quiero%20informaci%C3%B3n%20y%20precios.">
+              WhatsApp
+            </a>
+
+            <a class="btn btn--primary" href="#formulario">Quiero mi volante</a>
+
+            <a class="btn btn--ghost" href="tel:+523343340062">Llamar</a>
+
+            <a class="btn btn--ghost" href="mailto:dinahgomez19@gmail.com?subject=Quiero%20mi%20SuperVolante&body=Hola%2C%20quiero%20mi%20SuperVolante.%0A%0ANombre%3A%0ANegocio%2Fnicho%3A%0AObjetivo%3A%0A">
+              Correo
+            </a>
+          </div>
+
+          <div class="miniNote">
+            <span class="pill">📞 33 4334 0062</span>
+            <span class="pill">✉️ dinahgomez19@gmail.com</span>
+            <span class="pill">⚡ Respuesta rápida</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="section" id="galeria">
+      <div class="galleryHeader">
+        <div>
+          <h2 class="title">Galería de volantes (carril + abrir en grande)</h2>
+          <p class="subtitle">Se deslizan, se mueven y al dar clic se ven en tamaño grande (tipo “catálogo”).</p>
+        </div>
+
+        <div class="galleryControls">
+          <div class="arrow" id="prevBtn" title="Anterior">‹</div>
+          <div class="arrow" id="nextBtn" title="Siguiente">›</div>
+        </div>
+      </div>
+
+      <div class="carousel" aria-label="Carrusel de imágenes">
+        <div class="track" id="track">
+          <!-- Imágenes de ejemplo (reales de stock, no “sin configurar”) -->
+          <div class="shot" data-title="Volante 01 — Promoción" data-src="https://images.unsplash.com/photo-1526481280695-3c687fd643ed?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 01" src="https://images.unsplash.com/photo-1526481280695-3c687fd643ed?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Promoción</div>
+          </div>
+
+          <div class="shot" data-title="Volante 02 — Servicio" data-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 02" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Servicios</div>
+          </div>
+
+          <div class="shot" data-title="Volante 03 — Testimonio" data-src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 03" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Confianza</div>
+          </div>
+
+          <div class="shot" data-title="Volante 04 — Producto" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 04" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Producto</div>
+          </div>
+
+          <div class="shot" data-title="Volante 05 — Antes/Después" data-src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 05" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Resultados</div>
+          </div>
+
+          <div class="shot" data-title="Volante 06 — Oferta limitada" data-src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80">
+            <img alt="Volante ejemplo 06" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80" />
+            <div class="tag">Oferta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="miniNote" style="margin-top:12px;">
+        <span class="pill">🖱️ Clic para abrir en grande</span>
+        <span class="pill">📲 En celular: desliza con el dedo</span>
+        <span class="pill">🧠 Entra por QR desde un volante físico</span>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section" id="como">
+      <h2 class="title">¿Qué contiene y cómo funciona?</h2>
+      <p class="subtitle">Video + explicación clara en pasos (sin rollos).</p>
+
+      <div class="twoCol">
+        <div class="mediaBox" aria-label="Video explicación">
+          <iframe
+            src="https://www.youtube.com/embed/ysz5S6PUM-U"
+            title="Video explicación"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="steps">
+          <ol>
+            <li><b>Te escanean el QR</b> o abren tu link y caen aquí (ya con todo listo).</li>
+            <li>Ven tu <b>video</b> (presentación real) y entienden en 20 segundos qué haces.</li>
+            <li>Usan <b>botones de acción</b> (WhatsApp / llamada / formulario) sin buscarte.</li>
+            <li>Ven tu <b>galería</b> (ejemplos, pruebas, resultados) y se abre en grande.</li>
+            <li>Si quieres: <b>pago</b> (anticipo, paquete, plan) para cerrar más rápido.</li>
+            <li>Cierra con <b>redes + QR</b> para que te contacten desde cualquier lugar.</li>
+          </ol>
+
+          <div class="ctaRow" style="margin-top:10px;">
+            <a class="btn btn--wa" target="_blank" rel="noopener"
+               href="https://wa.me/5213343340062?text=%F0%9F%91%8B%20Hola%2C%20vi%20el%20ejemplo%20y%20quiero%20mi%20SuperVolante.%20%C2%BFCu%C3%A1nto%20cuesta%20y%20qu%C3%A9%20incluye%3F">
+              Pedir info por WhatsApp
+            </a>
+            <a class="btn btn--primary" href="#formulario">Llenar formulario</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTROS SERVICIOS -->
+    <section class="section" id="servicios">
+      <h2 class="title">Otros servicios (para dejar tu presencia impecable)</h2>
+      <p class="subtitle">Esto se ajusta a cualquier nicho: comida, salud, belleza, abogados, inmobiliario, etc.</p>
+
+      <div class="grid">
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Redacción publicitaria (copy que vende)</h4>
+            <p>Textos directos para que el cliente entienda, confíe y te contacte sin pensarlo.</p>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Diseño de imágenes (volantes y anuncios)</h4>
+            <p>Creativos listos para Facebook/Instagram, historias, reels y WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Video publicitario con IA</h4>
+            <p>Videos cortos para explicar tu servicio, mostrar resultados y captar leads.</p>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Campañas en Facebook</h4>
+            <p>Configuración de anuncios, segmentación básica, mensajes y seguimiento.</p>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Landing / web sencilla</h4>
+            <p>Para cuando necesitas algo más grande que el volante, pero igual directo.</p>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="dot"></div>
+          <div>
+            <h4>Optimización de WhatsApp (respuestas rápidas)</h4>
+            <p>Mensajes automáticos, catálogo, links de cobro y estructura para cerrar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="section" id="nosotros">
+      <h2 class="title">Nosotros</h2>
+      <p class="subtitle">Secciones desplegables (como en tu referencia).</p>
+
+      <div class="acc" id="accordion">
+        <div class="accItem open">
+          <button class="accBtn" type="button">
+            <div>¿Quiénes somos?</div>
+            <span>abrir/cerrar</span>
+          </button>
+          <div class="accPanel">
+            Somos un equipo enfocado en <b>presencia digital práctica</b>: lo que se ve bonito, sí,
+            pero sobre todo lo que <b>hace que te contacten</b>. Convertimos tu info en un solo enlace
+            que tus clientes entienden rápido y usan al instante.
+          </div>
+        </div>
+
+        <div class="accItem">
+          <button class="accBtn" type="button">
+            <div>Visión</div>
+            <span>abrir/cerrar</span>
+          </button>
+          <div class="accPanel">
+            Que ningún negocio vuelva a depender de un volante muerto.
+            Tu publicidad debe ser <b>interactiva</b>: video, evidencias, botones y cierre.
+          </div>
+        </div>
+
+        <div class="accItem">
+          <button class="accBtn" type="button">
+            <div>¿Qué entregamos?</div>
+            <span>abrir/cerrar</span>
+          </button>
+          <div class="accPanel">
+            Un volante digital listo, con tu marca, tu copy, tus botones, tu galería, tu formulario,
+            tu WhatsApp y tu QR. Lo mandas por WhatsApp, lo pegas en redes o lo imprimes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section class="section" id="formulario">
+      <h2 class="title">Formulario (se envía a WhatsApp o correo)</h2>
+      <p class="subtitle">Aquí el cliente deja datos y tú respondes rápido. Sin perder leads.</p>
+
+      <form id="leadForm">
+        <div class="formGrid">
+          <div class="field">
+            <label>Nombre completo</label>
+            <input id="fName" autocomplete="name" placeholder="Ej. María Pérez" required />
+          </div>
+
+          <div class="field">
+            <label>Teléfono</label>
+            <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="Ej. 3343340062" required />
+          </div>
+
+          <div class="field">
+            <label>Nicho / giro</label>
+            <input id="fNicho" placeholder="Ej. Consultorio / Tienda / Abogado / Restaurante" required />
+          </div>
+
+          <div class="field">
+            <label>¿Qué quieres?</label>
+            <select id="fObjetivo" required>
+              <option value="" selected disabled>Selecciona…</option>
+              <option>Quiero SuperVolante (volante digital)</option>
+              <option>Quiero anuncios para Facebook / Instagram</option>
+              <option>Quiero mejorar mi WhatsApp / cierre</option>
+              <option>Quiero una web / landing</option>
+            </select>
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Mensaje</label>
+            <textarea id="fMsg" placeholder="Ej. Quiero un volante con video, galería de trabajos, botón de WhatsApp y formulario."></textarea>
+          </div>
+        </div>
+
+        <div class="formActions">
+          <button class="btn btn--wa" type="button" id="sendWA">Enviar por WhatsApp</button>
+          <button class="btn btn--primary" type="button" id="sendMail">Enviar por correo</button>
+          <a class="btn btn--ghost" href="tel:+523343340062">Llamar ahora</a>
+        </div>
+
+        <div class="help">
+          * Al enviar, se abre WhatsApp o tu app de correo con el mensaje ya armado.
+          Esto funciona sin backend (rápido y sin complicarte).
+        </div>
+      </form>
+    </section>
+
+    <!-- PAGOS -->
+    <section class="section" id="pagos">
+      <h2 class="title">Pagos (para cerrar sin “mañana te deposito”)</h2>
+      <p class="subtitle">Ejemplo de botones de pago / planes. Aquí se conectan links reales (MercadoPago / Stripe / link de pago).</p>
+
+      <div class="payRow">
+        <a class="btn btn--primary" target="_blank" rel="noopener" href="https://example.com">
+          Pagar paquete básico
+        </a>
+        <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://example.com">
+          Pagar paquete pro
+        </a>
+        <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://example.com">
+          Ver planes / precios
+        </a>
+      </div>
+
+      <div class="priceBox">
+        <b>¿Cómo se usa?</b><br>
+        1) El cliente ve el paquete → 2) paga → 3) te llega confirmación → 4) entregas el volante listo. <br>
+        Si no quieres pagos, se puede quitar. Si sí quieres, se integra con el método que uses.
+      </div>
+    </section>
+
+    <!-- QR + CIERRE -->
+    <section class="section" id="qr">
+      <h2 class="title">Escanea el QR (cierre)</h2>
+      <p class="subtitle">Esto es lo que imprimes en el volante físico para llevar a la gente al enlace digital.</p>
+
+      <div class="footer">
+        <div class="qr" aria-label="QR">
+          <img
+            alt="QR"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=https%3A%2F%2Fsupervolante.com%2Fejemplo-dinah"
+          />
+        </div>
+
+        <div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <a class="btn btn--wa" target="_blank" rel="noopener"
+               href="https://wa.me/5213343340062?text=%F0%9F%91%8B%20Hola%2C%20vengo%20del%20QR.%20Quiero%20informaci%C3%B3n%20del%20SuperVolante.">
+              WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="tel:+523343340062">Llamar</a>
+            <a class="btn btn--ghost"
+               href="mailto:dinahgomez19@gmail.com?subject=SuperVolante%20desde%20QR&body=Hola%2C%20vengo%20del%20QR%20y%20quiero%20informaci%C3%B3n.%0A">
+              Correo
+            </a>
+          </div>
+
+          <div class="social">
+            <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://www.facebook.com/dana.montoya.9843/">Facebook</a>
+            <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://www.tiktok.com/@dynahg19">TikTok</a>
+          </div>
+
+          <div class="miniNote" style="margin-top:10px;">
+            <span class="pill">📞 33 4334 0062</span>
+            <span class="pill">✉️ dinahgomez19@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a class="floatWA" target="_blank" rel="noopener"
+     href="https://wa.me/5213343340062?text=%F0%9F%91%8B%20Hola%2C%20quiero%20un%20SuperVolante.%20%C2%BFMe%20das%20informaci%C3%B3n%3F">
+    WhatsApp
+    <small>respuesta rápida</small>
+  </a>
+
+  <!-- Lightbox modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-label="Vista de imagen">
+      <div class="modalTop">
+        <b id="modalTitle">Imagen</b>
+        <button class="close" id="closeModal" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <img class="modalImg" id="modalImg" alt="Imagen en grande" />
+    </div>
+  </div>
+
+  <script>
+    // ===== Carousel arrows =====
+    const track = document.getElementById("track");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function scrollByCard(dir){
+      const card = track.querySelector(".shot");
+      const step = card ? (card.getBoundingClientRect().width + 14) : 260;
+      track.scrollBy({ left: dir * step * 2, behavior: "smooth" });
+    }
+    prevBtn.addEventListener("click", () => scrollByCard(-1));
+    nextBtn.addEventListener("click", () => scrollByCard( 1));
+
+    // ===== Lightbox open =====
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = document.getElementById("closeModal");
+
+    function openModal(title, src){
+      modalTitle.textContent = title || "Imagen";
+      modalImg.src = src;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function hideModal(){
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden","true");
+      modalImg.src = "";
+      document.body.style.overflow = "";
+    }
+    closeModal.addEventListener("click", hideModal);
+    modal.addEventListener("click", (e) => { if(e.target === modal) hideModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") hideModal(); });
+
+    document.querySelectorAll(".shot").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        openModal(el.dataset.title, el.dataset.src || el.querySelector("img").src);
+      });
+    });
+
+    // ===== Accordion =====
+    document.querySelectorAll("#accordion .accItem").forEach(item=>{
+      const btn = item.querySelector(".accBtn");
+      btn.addEventListener("click", ()=>{
+        item.classList.toggle("open");
+      });
+    });
+
+    // ===== Form submit (WA / Email) =====
+    const WA_NUMBER = "5213343340062";
+    const MAIL_TO = "dinahgomez19@gmail.com";
+
+    function buildMessage(){
+      const name = (document.getElementById("fName").value || "").trim();
+      const phone = (document.getElementById("fPhone").value || "").trim();
+      const nicho = (document.getElementById("fNicho").value || "").trim();
+      const obj = (document.getElementById("fObjetivo").value || "").trim();
+      const msg = (document.getElementById("fMsg").value || "").trim();
+
+      const lines = [
+        "Solicitud desde SuperVolante:",
+        "",
+        `Nombre: ${name}`,
+        `Tel: ${phone}`,
+        `Nicho: ${nicho}`,
+        `Objetivo: ${obj}`,
+        msg ? `Mensaje: ${msg}` : ""
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    function requireBasics(){
+      const f = document.getElementById("leadForm");
+      const required = [...f.querySelectorAll("[required]")];
+      return required.every(i => i.value && i.value.trim().length);
+    }
+
+    document.getElementById("sendWA").addEventListener("click", ()=>{
+      if(!requireBasics()) { alert("Completa nombre, teléfono, nicho y objetivo."); return; }
+      const text = encodeURIComponent(buildMessage());
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+
+    document.getElementById("sendMail").addEventListener("click", ()=>{
+      if(!requireBasics()) { alert("Completa nombre, teléfono, nicho y objetivo."); return; }
+      const subject = encodeURIComponent("Solicitud SuperVolante");
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:${MAIL_TO}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
